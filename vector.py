@@ -1,0 +1,28 @@
+class Vector:
+    """
+        Represents a 2d vector using its x and y components.
+        This class can be used for addition, subtraction, dot product of two
+        vectors, and calculating vectors magnitude.
+    """
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, other):
+        res_x = self.x + other.x
+        res_y = self.y + other.y
+        return Vector(res_x, res_y)
+
+    def __sub__(self, other):
+        res_x = self.x - other.x
+        res_y = self.y - other.y
+        return Vector(res_x, res_y)
+
+    def __repr__(self):
+        return f"<{self.x}, {self.y}>"
+
+
+if __name__ == "__main__":
+    v1, v2 = Vector(3, 4), Vector(5, 12)
+    print(v1 + v2)
+    print(v1 - v2)

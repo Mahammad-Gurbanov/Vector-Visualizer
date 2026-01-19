@@ -38,6 +38,22 @@ def draw_axis_arrowheads(ax_local):
                   color="black", marker="^")
 
 
+def delete_zeros_in_origin(ax_local):
+    """
+        Delete major ticks at the origin from both axes. Note that with a small
+        tolerance all ticks will be deleted near the origin, when zoomed in.
+    """
+    tol = 1e-10
+    x_ticks = ax_local.get_xticks()
+    y_ticks = ax_local.get_yticks()
+
+    x_ticks_without_zero = [tick for tick in x_ticks if abs(tick) > tol]
+    y_ticks_without_zero = [tick for tick in y_ticks if abs(tick) > tol]
+
+    ax_local.set_xticks(x_ticks_without_zero)
+    ax_local.set_yticks(y_ticks_without_zero)
+
+
 
 if __name__=="__main__":
     plt.style.use("seaborn-v0_8-bright")
@@ -48,6 +64,8 @@ if __name__=="__main__":
     setup_axis_labels(ax)
     draw_axis_arrowheads(ax)
     ax.grid(visible=True,which="both")
+
+    delete_zeros_in_origin(ax)
 
     plt.tight_layout()
     plt.show()

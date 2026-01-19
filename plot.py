@@ -7,6 +7,7 @@ Y_LABEL_POS = (0.49, 1.03)
 X_ARROW_POS = (1.01, 0.5)
 Y_ARROW_POS = (0.5, 1.01)
 TITLE_PADDING = 25
+ORIGIN = (0, 0)
 
 
 def setup_axis(ax_local, x_max=10, y_max=10):
@@ -54,6 +55,14 @@ def delete_zeros_in_origin(ax_local):
     ax_local.set_yticks(y_ticks_without_zero)
 
 
+def draw_vector(ax_local, x, y, color):
+    """
+        Draw a vector with its tail at origin and its head at the point x, y.
+        Select vectors color by using hex values, rgba colors as float values
+        in the interval of [0, 1] 0->0, 1->255 or as simple color names.
+    """
+    ax_local.quiver(x, y, color=color, angles="xy", scale_units="xy", scale=1)
+
 
 if __name__=="__main__":
     plt.style.use("seaborn-v0_8-bright")
@@ -66,6 +75,11 @@ if __name__=="__main__":
     ax.grid(visible=True,which="both")
 
     delete_zeros_in_origin(ax)
+    draw_vector(ax, 3, 4, "BLUE")
+    draw_vector(ax, 8, 2,  "RED")
+    draw_vector(ax, 5, -2, "GREEN")
+    draw_vector(ax, -5, -2, "PINK")
+    draw_vector(ax, -5, 2, "VIOLET")
 
     plt.tight_layout()
     plt.show()

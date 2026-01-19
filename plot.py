@@ -1,20 +1,18 @@
 from matplotlib import pyplot as plt
-import numpy as np
 
 
 BLACK = "#000000"
-DIST_FROM_ARROW_TO_AX_LIMITS = 1
-X_LABEL_POS = (1.01, 0.53)
-Y_LABEL_POS = (0.5, 1.01)
+X_LABEL_POS = (1.03, 0.54)
+Y_LABEL_POS = (0.49, 1.03)
+X_ARROW_POS = (1.01, 0.5)
+Y_ARROW_POS = (0.5, 1.01)
 TITLE_PADDING = 25
 
 
 def setup_axis(ax_local, x_max=10, y_max=10):
     """ Create a cartesian coordinate plane, with axes centered at origin. """
-    ax_local.set(xlim=(-x_max - DIST_FROM_ARROW_TO_AX_LIMITS,
-                        x_max + DIST_FROM_ARROW_TO_AX_LIMITS),
-                 ylim=(-y_max - DIST_FROM_ARROW_TO_AX_LIMITS,
-                  y_max + DIST_FROM_ARROW_TO_AX_LIMITS),
+    ax_local.set(xlim=(-x_max, x_max),
+                 ylim=(-y_max, y_max),
                  aspect="equal"
                  )
     ax_local.spines['bottom'].set_position('zero')
@@ -32,6 +30,15 @@ def setup_axis_labels(ax_local):
     ax_local.yaxis.set_label_coords(*Y_LABEL_POS)
 
 
+def draw_axis_arrowheads(ax_local):
+    """ Draw arrowheads to the positive ends of x and y axes. """
+    ax_local.plot(*X_ARROW_POS, transform=ax_local.transAxes, clip_on=False,
+                  color="black", marker=">")
+    ax_local.plot(*Y_ARROW_POS, transform=ax_local.transAxes, clip_on=False,
+                  color="black", marker="^")
+
+
+
 if __name__=="__main__":
     plt.style.use("seaborn-v0_8-bright")
     fig, ax = plt.subplots()
@@ -39,6 +46,7 @@ if __name__=="__main__":
 
     setup_axis(ax)
     setup_axis_labels(ax)
+    draw_axis_arrowheads(ax)
     ax.grid(visible=True,which="both")
 
     plt.tight_layout()

@@ -10,7 +10,7 @@ TITLE_PADDING = 25
 ORIGIN = (0, 0)
 
 
-def setup_axis(ax_local, x_max=10, y_max=10):
+def setup_axis(ax_local, x_max=6, y_max=6):
     """ Create a cartesian coordinate plane, with axes centered at origin. """
     ax_local.set(xlim=(-x_max, x_max),
                  ylim=(-y_max, y_max),
@@ -64,7 +64,7 @@ def draw_vector(ax_local, x, y, color):
     ax_local.quiver(x, y, color=color, angles="xy", scale_units="xy", scale=1)
 
 
-def create_plot(x_lim=10, y_lim=10):
+def create_plot(x_lim=6, y_lim=6):
     """
         Create a plot by combining other helper functions. Returns the figure and
         the axis that was plotted.

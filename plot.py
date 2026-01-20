@@ -64,22 +64,25 @@ def draw_vector(ax_local, x, y, color):
     ax_local.quiver(x, y, color=color, angles="xy", scale_units="xy", scale=1)
 
 
-if __name__=="__main__":
+def create_plot(x_lim=10, y_lim=10):
+    """
+        Create a plot by combining other helper functions. Returns the figure and
+        the axis that was plotted.
+    """
     plt.style.use("seaborn-v0_8-bright")
     fig, ax = plt.subplots()
-    ax.set_title("Vector visualization",pad=TITLE_PADDING)
+    ax.set_title("Vector visualization", pad=TITLE_PADDING)
 
-    setup_axis(ax)
+    setup_axis(ax, x_lim, y_lim)
     setup_axis_labels(ax)
     draw_axis_arrowheads(ax)
-    ax.grid(visible=True,which="both")
-
     delete_zeros_in_origin(ax)
-    draw_vector(ax, 3, 4, "BLUE")
-    draw_vector(ax, 8, 2,  "RED")
-    draw_vector(ax, 5, -2, "GREEN")
-    draw_vector(ax, -5, -2, "PINK")
-    draw_vector(ax, -5, 2, "VIOLET")
+    ax.grid(visible=True, which="both")
+    fig.tight_layout()
+    return fig, ax
 
-    plt.tight_layout()
+
+
+if __name__=="__main__":
+    my_fig, my_ax = create_plot(0.5, 0.5)
     plt.show()

@@ -12,20 +12,21 @@ with more than two decimal places, it will be rounded to 2 decimal places.
 """
 MIN_COMPONENT = -1_000.00
 MAX_COMPONENT = 1_000.00
+DEFAULT_NUM_VECTORS = 2
 
 
-def create_vector(x, y):
+def create_vector(x, y, color):
     """
-        Create a vector by formatting its x and y values. If x component is
-        passed as type float, but all decimal points are zero, it will be
-        converted into int. However, if its type float, and has non-zero
-        decimals, it will be rounded to the second decimal place.
+        Create a vector by formatting its x and y values and adding a color.
+        If x component is passed as type float, but all decimal points are zero,
+        it will be converted into int. However, if its type float, and has
+        non-zero decimals, it will be rounded to the second decimal place.
     """
     if int(x) == x and int(y) == y:
-        return Vector(int(x), int(y))
+        return Vector(int(x), int(y), color)
     elif int(x) == x:
-        return Vector(int(x), round(y, 2))
-    return Vector(round(x, 2), round(y, 2))
+        return Vector(int(x), round(y, 2), color)
+    return Vector(round(x, 2), round(y, 2), color)
 
 
 @st.dialog("Modify vector")
@@ -41,6 +42,7 @@ def modify_vector():
         "Select the vector you would like to modify",
         options=vector_names)
     idx = vector_names.index(vector_to_modify)
+    color = vectors[idx].color
 
     x_component = st.number_input(label="x component", format="%.2f", value=0.00,
                             min_value=MIN_COMPONENT, max_value=MAX_COMPONENT)
@@ -50,7 +52,7 @@ def modify_vector():
     done_btn = st.button("Done")
 
     if done_btn:
-        new_vector = create_vector(x_component, y_component)
+        new_vector = create_vector(x_component, y_component, color)
         vectors[idx] = new_vector
         st.session_state["vectors"] = vectors
         st.rerun()
@@ -80,27 +82,33 @@ in future versions.
 """
 
 if "vectors" not in st.session_state:
-    st.session_state["vectors"] = [Vector(3,4),Vector(4,3)]
+    st.session_state["vectors"] = [Vector(3,4, BLUE), Vector(4,3, RED)]
     fig, ax = create_plot()
 else:
     x_lim = y_lim = compute_ax_limits()
     fig, ax = create_plot(x_lim, y_lim)
 
 vectors = st.session_state["vectors"]
-vector_data = {
-    "Vector names": [":blue[v1]", ":red[v2]"],
-    "Vector components": [v for v in vectors],
-    "Vector magnitudes": [f"{v.find_magnitude():.2f}" for v in vectors]
-}
+if len(vectors) == DEFAULT_NUM_VECTORS:
+    vector_data = {
+        "Vector names": [f":blue[v1]", ":red[v2]"],
+        "Vector components": [v for v in vectors],
+        "Vector magnitudes": [f"{v.find_magnitude():.2f}" for v in vectors]
+    }
+else:
+    vector_data = {
+        "Vector names": [":blue[v1]",":red[v2]", ":green[result]"],
+        "Vector components": [v for v in vectors],
+        "Vector magnitudes": [f"{v.find_magnitude():.2f}" for v in vectors]
+    }
 
 st.title("Vector visualizer", text_alignment="center")
 st.write(short_explanation)
 st.divider()
-v1, v2 = vectors[0], vectors[1]
-draw_vector(ax, v1.x, v1.y, color=BLUE)
-draw_vector(ax, v2.x, v2.y, color=RED)
-st.pyplot(fig)
+for v in vectors:
+    draw_vector(ax, v.x, v.y, v.color)
 
+st.pyplot(fig)
 st.subheader("Current Vectors", text_alignment="center")
 st.table(vector_data)
 
@@ -110,7 +118,7 @@ with col1:
     modify_btn = st.button("Modify")
 
 with col2:
-    st.button("Add", icon="➕")
+    add_btn = st.button("Add", icon="➕")
 
 with col3:
     st.button("Subtract", icon="➖")

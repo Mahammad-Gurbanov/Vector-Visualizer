@@ -2,11 +2,13 @@ class Vector:
     """
         Represents a 2d vector using its x and y components.
         This class can be used for addition, subtraction, dot product of two
-        vectors, and calculating vectors magnitude.
+        vectors, and calculating vectors magnitude. An optional color attribute
+        may be specified to support visualization.
     """
-    def __init__(self, x, y):
+    def __init__(self, x, y, color=None):
         self.x = x
         self.y = y
+        self.color = color if color else "#000000"
 
     def find_dot_product(self, other):
         x_product = self.x * other.x

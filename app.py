@@ -66,7 +66,11 @@ def compute_ax_limits():
         Compute the ax limit, by multiplying the abs value of the largest
         component by 1.5
     """
-    vectors_local = st.session_state["vectors"]
+    vectors_local = st.session_state["vectors"][:]
+    result_vector = st.session_state["result_vector"]
+    if result_vector is not None:
+        vectors_local.append(result_vector)
+
     vector = vectors_local[0]
     max_component = max(abs(vector.x), abs(vector.y))
     for v in vectors_local:
@@ -84,6 +88,9 @@ clear. Support for multiple vectors and three-dimensional vectors may be added
 in future versions.
 """
 
+if "result_vector" not in st.session_state:
+    st.session_state["result_vector"] = None
+
 if "vectors" not in st.session_state:
     st.session_state["vectors"] = [Vector(3,4, BLUE), Vector(4,3, RED)]
     fig, ax = create_plot()
@@ -91,31 +98,30 @@ else:
     x_lim = y_lim = compute_ax_limits()
     fig, ax = create_plot(x_lim, y_lim)
 
-if "result_vector" not in st.session_state:
-    st.session_state["result_vector"] = None
-
-vectors = st.session_state["vectors"]
-if len(vectors) == DEFAULT_NUM_VECTORS:
-    vector_data = {
-        "Vector names": [f":blue[v1]", ":red[v2]"],
-        "Vector components": [v for v in vectors],
-        "Vector magnitudes": [f"{v.find_magnitude():.2f}" for v in vectors]
-    }
-else:
-    vector_data = {
-        "Vector names": [":blue[v1]",":red[v2]", ":green[result]"],
-        "Vector components": [v for v in vectors],
-        "Vector magnitudes": [f"{v.find_magnitude():.2f}" for v in vectors]
-    }
-
 st.title("Vector visualizer", text_alignment="center")
 st.write(short_explanation)
 st.divider()
-for v in vectors:
-    draw_vector(ax, v.x, v.y, v.color)
 
+
+# Get all vectors
+vectors = st.session_state["vectors"]
+all_vectors = vectors[:]
+
+vector_names = [f":blue[v1]", ":red[v2]"]
+if st.session_state["result_vector"] is not None:
+    vector_names.append(":green[result]")
+    all_vectors.append(st.session_state["result_vector"])
+
+for v in all_vectors:
+    draw_vector(ax, v.x, v.y, v.color)
 st.pyplot(fig)
+
 st.subheader("Current Vectors", text_alignment="center")
+vector_data = {
+        "Vector names": vector_names,
+        "Vector components": [v for v in all_vectors],
+        "Vector magnitudes": [f"{v.find_magnitude():.2f}" for v in all_vectors]
+    }
 st.table(vector_data)
 
 col1, col2, col3, col4 = st.columns(COL_NUM, gap="medium")
@@ -127,7 +133,7 @@ with col2:
     add_btn = st.button("Add", icon="➕")
 
 with col3:
-    st.button("Subtract", icon="➖")
+    subtract_btn = st.button("Subtract", icon="➖")
 
 with col4:
     st.button("Dot Product")
@@ -137,10 +143,8 @@ if modify_btn:
 
 if add_btn:
     vector1, vector2 = vectors[0], vectors[1]
-    res = vector1 + vector2
-    res.color = GREEN
+    total = vector1 + vector2
+    res = create_vector(total.x, total.y, GREEN)
     if st.session_state["result_vector"] is None:
-        vectors.append(res)
-        st.session_state["vectors"] = vectors
         st.session_state["result_vector"] = res
         st.rerun()

@@ -61,6 +61,11 @@ def modify_vector():
         st.rerun()
 
 
+@st.dialog("Dot Product")
+def display_dot_product(vector_1, vector_2, dot_product):
+    message = f"Dot product of {vector_1} and {vector_2} is {dot_product}"
+    st.write(message)
+
 def compute_ax_limits():
     """
         Compute the ax limit, by multiplying the abs value of the largest
@@ -136,7 +141,7 @@ with col3:
     subtract_btn = st.button("Subtract", icon="➖")
 
 with col4:
-    st.button("Dot Product")
+    dot_product_btn = st.button("Dot Product")
 
 if modify_btn:
     modify_vector()
@@ -151,10 +156,15 @@ if add_btn:
         st.rerun()
 
 if subtract_btn:
-    vector1,vector2 = vectors[0], vectors[1]
+    vector1, vector2 = vectors[0], vectors[1]
     difference = vector1 - vector2
     res = create_vector(difference.x, difference.y,GREEN)
     if (st.session_state["result_vector"] is None or
             st.session_state["result_vector"] != res):
         st.session_state["result_vector"] = res
         st.rerun()
+
+if dot_product_btn:
+    vector1,vector2 = vectors[0], vectors[1]
+    res = vector1.find_dot_product(vector2)
+    display_dot_product(vector1, vector2, res)

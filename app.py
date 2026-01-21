@@ -66,6 +66,7 @@ def display_dot_product(vector_1, vector_2, dot_product):
     message = f"Dot product of {vector_1} and {vector_2} is {dot_product}"
     st.write(message)
 
+
 def compute_ax_limits():
     """
         Compute the ax limit, by multiplying the abs value of the largest
@@ -82,6 +83,7 @@ def compute_ax_limits():
         if max_component <= max(abs(v.x), abs(v.y)):
             max_component = max(abs(v.x), abs(v.y))
     return max_component * 1.5
+
 
 short_explanation = """
 This website allows you to visualize two-dimensional vectors and perform basic
@@ -138,7 +140,8 @@ with col2:
     add_btn = st.button("Add", icon="➕")
 
 with col3:
-    subtract_btn = st.button("Subtract", icon="➖")
+    subtract_btn = st.button("Subtract", icon="➖",
+                             help="Subtract v2 from v1")
 
 with col4:
     dot_product_btn = st.button("Dot Product")

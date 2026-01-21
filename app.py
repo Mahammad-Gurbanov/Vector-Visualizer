@@ -126,7 +126,7 @@ st.pyplot(fig)
 st.subheader("Current Vectors", text_alignment="center")
 vector_data = {
         "Vector names": vector_names,
-        "Vector components": [v for v in all_vectors],
+        "Vector components": [str(v) for v in all_vectors],
         "Vector magnitudes": [f"{v.find_magnitude():.2f}" for v in all_vectors]
     }
 st.table(vector_data)

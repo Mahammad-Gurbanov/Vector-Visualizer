@@ -145,6 +145,16 @@ if add_btn:
     vector1, vector2 = vectors[0], vectors[1]
     total = vector1 + vector2
     res = create_vector(total.x, total.y, GREEN)
-    if st.session_state["result_vector"] is None:
+    if (st.session_state["result_vector"] is None or
+            st.session_state["result_vector"] != res):
+        st.session_state["result_vector"] = res
+        st.rerun()
+
+if subtract_btn:
+    vector1,vector2 = vectors[0], vectors[1]
+    difference = vector1 - vector2
+    res = create_vector(difference.x, difference.y,GREEN)
+    if (st.session_state["result_vector"] is None or
+            st.session_state["result_vector"] != res):
         st.session_state["result_vector"] = res
         st.rerun()

@@ -5,6 +5,7 @@ import streamlit as st
 
 BLUE = "#0000F5"
 RED = "#EA3337"
+GREEN = "#377E21"
 COL_NUM = 4
 COMPONENT_DESCRIPTION = """
 Components at most can have 2 decimal places. If you enter a component, 
@@ -35,8 +36,10 @@ def modify_vector():
         Select which vector to modify, get new component values, and modify the
         vector.
     """
-    st.write(COMPONENT_DESCRIPTION)
     vectors = st.session_state["vectors"]
+    st.session_state["result_vector"] = None
+
+    st.write(COMPONENT_DESCRIPTION)
     vector_names = [f"v{i + 1}" for i in range(len(vectors))]
     vector_to_modify = st.selectbox(
         "Select the vector you would like to modify",
@@ -88,6 +91,9 @@ else:
     x_lim = y_lim = compute_ax_limits()
     fig, ax = create_plot(x_lim, y_lim)
 
+if "result_vector" not in st.session_state:
+    st.session_state["result_vector"] = None
+
 vectors = st.session_state["vectors"]
 if len(vectors) == DEFAULT_NUM_VECTORS:
     vector_data = {
@@ -128,3 +134,13 @@ with col4:
 
 if modify_btn:
     modify_vector()
+
+if add_btn:
+    vector1, vector2 = vectors[0], vectors[1]
+    res = vector1 + vector2
+    res.color = GREEN
+    if st.session_state["result_vector"] is None:
+        vectors.append(res)
+        st.session_state["vectors"] = vectors
+        st.session_state["result_vector"] = res
+        st.rerun()

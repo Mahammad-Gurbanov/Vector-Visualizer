@@ -95,6 +95,9 @@ product of **v₁** and **v₂**. The message is formatted as:
 
 The popup simply shows the result and does not modify the table or graph.
 
+## Live Demo
+
+You can try the project online here: [2D Vector Visualizer](https://2d-vector-visualizer.streamlit.app)
 
 
 **Created by:** *Mahammad Gurbanov*
